@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<op:shipment xmlns:op="http://xml.orderpilot.com/shipment" currency="TND">
+  <op:manifestVersion>1.0</op:manifestVersion>
+  <op:shipmentReference>TRK-INVALID-001</op:shipmentReference>
+  <op:orderReference>ORD-INVALID-001</op:orderReference>
+  <op:recipient>
+    <op:name></op:name>
+    <op:phone>123</op:phone>
+    <op:address></op:address>
+    <op:city></op:city>
+  </op:recipient>
+  <op:codAmount>-1.000</op:codAmount>
+</op:shipment>

@@ -1,0 +1,42 @@
+# Maven build output
+/target/
+
+# Presentation preparation workspace
+/presentation-preparation/
+
+# IDE and editor files
+/.idea/
+/.vscode/
+*.iml
+*.class
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+
+# Local environment settings and secrets
+/.env
+/.env.*
+!/.env.example
+
+# Local H2 database files
+*.mv.db
+*.lock.db
+*.trace.db
+*.temp.db
+*.h2.db
+
+# Documents explicitly marked as scrambled
+*scrambled*
+
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local archives and operating-system files
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store

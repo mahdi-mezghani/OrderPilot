@@ -1,0 +1,45 @@
+CREATE TABLE IF NOT EXISTS products (
+ id BIGSERIAL PRIMARY KEY, sku VARCHAR(50) UNIQUE NOT NULL, name VARCHAR(150) NOT NULL,
+ description TEXT, price NUMERIC(10,3) NOT NULL CHECK (price > 0),
+ stock_quantity INTEGER NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
+ created_at TIMESTAMP NOT NULL, updated_at TIMESTAMP NOT NULL, is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS customers (
+ id BIGSERIAL PRIMARY KEY, full_name VARCHAR(150) NOT NULL, phone VARCHAR(20) NOT NULL,
+ email VARCHAR(150), address TEXT NOT NULL, city VARCHAR(100) NOT NULL,
+ created_at TIMESTAMP NOT NULL, updated_at TIMESTAMP NOT NULL, is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE IF NOT EXISTS orders (
+ id BIGSERIAL PRIMARY KEY, order_reference VARCHAR(30) UNIQUE NOT NULL,
+ customer_id BIGINT NOT NULL REFERENCES customers(id),
+ status VARCHAR(20) NOT NULL CHECK(status IN ('PENDING','CONFIRMED','PREPARING','SHIPPED','DELIVERED','CANCELLED','RETURNED')),
+ total_amount NUMERIC(10,3) NOT NULL CHECK(total_amount >= 0), notes TEXT, created_at TIMESTAMP NOT NULL,
+ updated_at TIMESTAMP NOT NULL, confirmed_at TIMESTAMP, deleted_at TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS order_items (
+ id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id),
+ product_id BIGINT NOT NULL REFERENCES products(id), quantity INTEGER NOT NULL CHECK(quantity>0),
+ unit_price NUMERIC(10,3) NOT NULL, subtotal NUMERIC(10,3) NOT NULL,
+ UNIQUE(order_id,product_id)
+);
+CREATE TABLE IF NOT EXISTS shipments (
+ id BIGSERIAL PRIMARY KEY, order_id BIGINT UNIQUE NOT NULL REFERENCES orders(id),
+ tracking_reference VARCHAR(50) UNIQUE NOT NULL,
+ status VARCHAR(20) NOT NULL CHECK(status IN ('BOOKED','IN_TRANSIT','DELIVERED','FAILED','RETURNED')),
+ recipient_name VARCHAR(150) NOT NULL, recipient_phone VARCHAR(20) NOT NULL,
+ delivery_address TEXT NOT NULL, city VARCHAR(100) NOT NULL,
+ cod_amount NUMERIC(10,3) NOT NULL, booked_at TIMESTAMP NOT NULL,
+ last_status_update TIMESTAMP NOT NULL
+);
+CREATE TABLE IF NOT EXISTS usage_events (
+ id BIGSERIAL PRIMARY KEY, order_id BIGINT UNIQUE NOT NULL REFERENCES orders(id),
+ event_type VARCHAR(30) NOT NULL CHECK(event_type='ORDER_CONFIRMED'),
+ applied_rate NUMERIC(10,3) NOT NULL CHECK(applied_rate >= 0),
+ created_at TIMESTAMP NOT NULL
+);
+CREATE TABLE IF NOT EXISTS order_status_history (
+ id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id),
+ previous_status VARCHAR(20), new_status VARCHAR(20) NOT NULL,
+ changed_at TIMESTAMP NOT NULL, reason TEXT
+);

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+ xmlns:op="http://xml.orderpilot.com/shipment"
+ targetNamespace="http://xml.orderpilot.com/shipment"
+ elementFormDefault="qualified">
+  <xs:element name="shipment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="manifestVersion" type="xs:string" fixed="1.0"/>
+        <xs:element name="shipmentReference" type="xs:string"/>
+        <xs:element name="orderReference" type="xs:string"/>
+        <xs:element name="recipient">
+          <xs:complexType><xs:sequence>
+            <xs:element name="name"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+            <xs:element name="phone"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="(\+216)?[2459][0-9]{7}"/></xs:restriction></xs:simpleType></xs:element>
+            <xs:element name="address"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+            <xs:element name="city"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction></xs:simpleType></xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="codAmount">
+          <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:totalDigits value="10"/><xs:fractionDigits value="3"/></xs:restriction></xs:simpleType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="currency" use="required" fixed="TND"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

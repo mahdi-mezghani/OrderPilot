@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "OrderPilot REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"sku\":\"DEMO-{{$randomUUID}}\",\"name\":\"Phone Case\",\"description\":\"Sample product\",\"price\":25.500,\"stockQuantity\":20}"},
+            "url": "{{baseUrl}}/products"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('productId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {
+          "name": "Create second product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"sku\":\"DEMO-SECOND-{{$randomUUID}}\",\"name\":\"Sample accessory\",\"price\":7.250,\"stockQuantity\":20}"},
+            "url": "{{baseUrl}}/products"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('productId2', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "List products", "request": {"method": "GET", "url": "{{baseUrl}}/products"}},
+        {"name": "Get product", "request": {"method": "GET", "url": "{{baseUrl}}/products/{{productId}}"}},
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"sku\":\"DEMO-UPDATED-{{$randomUUID}}\",\"name\":\"Updated Phone Case\",\"price\":26.000,\"stockQuantity\":18}"},
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"fullName\":\"Ahmed Ben Ali\",\"phone\":\"22123456\",\"email\":\"ahmed@example.test\",\"address\":\"12 Avenue Habib Bourguiba\",\"city\":\"Tunis\"}"},
+            "url": "{{baseUrl}}/customers"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('customerId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "List customers", "request": {"method": "GET", "url": "{{baseUrl}}/customers"}},
+        {"name": "Get customer", "request": {"method": "GET", "url": "{{baseUrl}}/customers/{{customerId}}"}},
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"fullName\":\"Ahmed Ben Ali\",\"phone\":\"22123456\",\"email\":\"ahmed@example.test\",\"address\":\"New address\",\"city\":\"Ariana\"}"},
+            "url": "{{baseUrl}}/customers/{{customerId}}"
+          }
+        },
+      ]
+    },
+    {
+      "name": "Orders and delivery",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"customerId\":{{customerId}},\"notes\":\"Social media order\",\"items\":[{\"productId\":{{productId}},\"quantity\":2},{\"productId\":{{productId2}},\"quantity\":1}]}"},
+            "url": "{{baseUrl}}/orders"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('orderId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "List orders", "request": {"method": "GET", "url": "{{baseUrl}}/orders"}},
+        {"name": "Get order", "request": {"method": "GET", "url": "{{baseUrl}}/orders/{{orderId}}"}},
+        {
+          "name": "Edit pending order",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"customerId\":{{customerId}},\"notes\":\"Updated order\",\"items\":[{\"productId\":{{productId}},\"quantity\":1},{\"productId\":{{productId2}},\"quantity\":1}]}"},
+            "url": "{{baseUrl}}/orders/{{orderId}}"
+          }
+        },
+        {"name": "Confirm order", "request": {"method": "POST", "url": "{{baseUrl}}/orders/{{orderId}}/confirm"}},
+        {"name": "Start preparation", "request": {"method": "POST", "url": "{{baseUrl}}/orders/{{orderId}}/prepare"}},
+        {
+          "name": "Book shipment",
+          "request": {"method": "POST", "url": "{{baseUrl}}/orders/{{orderId}}/ship"},
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('shipmentId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "List shipments", "request": {"method": "GET", "url": "{{baseUrl}}/shipments"}},
+        {"name": "Get shipment", "request": {"method": "GET", "url": "{{baseUrl}}/shipments/{{shipmentId}}"}},
+        {"name": "Refresh shipment status", "request": {"method": "POST", "url": "{{baseUrl}}/shipments/{{shipmentId}}/refresh-status"}},
+        {"name": "Order history", "request": {"method": "GET", "url": "{{baseUrl}}/orders/{{orderId}}/history"}},
+        {
+          "name": "Create pending order for deletion",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"customerId\":{{customerId}},\"items\":[{\"productId\":{{productId}},\"quantity\":1}]}"},
+            "url": "{{baseUrl}}/orders"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('pendingOrderId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "Soft-delete pending order", "request": {"method": "DELETE", "url": "{{baseUrl}}/orders/{{pendingOrderId}}"}},
+        {
+          "name": "Create order for cancellation",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"customerId\":{{customerId}},\"items\":[{\"productId\":{{productId}},\"quantity\":1}]}"},
+            "url": "{{baseUrl}}/orders"
+          },
+          "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('cancelOrderId', pm.response.json().id);"], "type": "text/javascript"}}]
+        },
+        {"name": "Confirm cancellation test order", "request": {"method": "POST", "url": "{{baseUrl}}/orders/{{cancelOrderId}}/confirm"}},
+        {"name": "Cancel confirmed order", "request": {"method": "POST", "url": "{{baseUrl}}/orders/{{cancelOrderId}}/cancel"}},
+        {"name": "Delete inactive or non-pending order (expected conflict)", "request": {"method": "DELETE", "url": "{{baseUrl}}/orders/{{orderId}}"}}
+      ]
+    },
+    {
+      "name": "Usage",
+      "item": [
+        {"name": "List usage events", "request": {"method": "GET", "url": "{{baseUrl}}/usage"}},
+        {"name": "Usage summary", "request": {"method": "GET", "url": "{{baseUrl}}/usage/summary"}}
+      ]
+    },
+    {
+      "name": "Optional cleanup",
+      "item": [
+        {"name": "Soft-delete product", "request": {"method": "DELETE", "url": "{{baseUrl}}/products/{{productId}}"}},
+        {"name": "Soft-delete second product", "request": {"method": "DELETE", "url": "{{baseUrl}}/products/{{productId2}}"}},
+        {"name": "Soft-delete customer", "request": {"method": "DELETE", "url": "{{baseUrl}}/customers/{{customerId}}"}}
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080/api"},
+    {"key": "productId", "value": ""},
+    {"key": "productId2", "value": ""},
+    {"key": "customerId", "value": ""},
+    {"key": "orderId", "value": ""},
+    {"key": "pendingOrderId", "value": ""},
+    {"key": "cancelOrderId", "value": ""},
+    {"key": "shipmentId", "value": ""}
+  ]
+}

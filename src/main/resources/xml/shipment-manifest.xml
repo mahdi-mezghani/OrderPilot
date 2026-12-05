@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<op:shipment xmlns:op="http://xml.orderpilot.com/shipment" currency="TND">
+  <op:manifestVersion>1.0</op:manifestVersion>
+  <op:shipmentReference>TRK-DEMO-001</op:shipmentReference>
+  <op:orderReference>ORD-DEMO-001</op:orderReference>
+  <op:recipient>
+    <op:name>Ahmed Ben Ali</op:name>
+    <op:phone>+21622123456</op:phone>
+    <op:address>12 Avenue Habib Bourguiba</op:address>
+    <op:city>Tunis</op:city>
+  </op:recipient>
+  <op:codAmount>75.500</op:codAmount>
+</op:shipment>
